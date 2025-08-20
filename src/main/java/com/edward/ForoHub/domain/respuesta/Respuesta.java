@@ -26,7 +26,6 @@ public class Respuesta {
 
     @ManyToOne
     @JoinColumn(name = "topico_id",nullable = false)
-    @JsonBackReference
     private Topico topico;
 
     private LocalDateTime fechaCreacion;

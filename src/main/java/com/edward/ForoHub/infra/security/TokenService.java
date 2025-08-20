@@ -23,7 +23,7 @@ public class TokenService {
             Algorithm algorithm = Algorithm.HMAC256(secret); //RSA256 es uno de los algoritmos de generacion de token
             String token = JWT.create()
                     .withIssuer("ForoHub edward.com") //dice cual el servidor que esta firmsndo ese token
-                    .withSubject(usuario.getNombre()) //quien es la persona que se logio
+                    .withSubject(usuario.getCorreoElectronico()) //quien es la persona que se logio
                     .withExpiresAt(fechaExpiracion()) //fecha de expiracion
                     .sign(algorithm); //pasa el algortmo para obtener el token
             return  token;

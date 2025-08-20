@@ -3,6 +3,8 @@ package com.edward.ForoHub.domain.topico;
 import com.edward.ForoHub.domain.Usuario.Usuario;
 import com.edward.ForoHub.domain.curso.Curso;
 import com.edward.ForoHub.domain.respuesta.Respuesta;
+import com.edward.ForoHub.repository.CursoRepository;
+import com.edward.ForoHub.repository.UsuarioRepository;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
@@ -10,9 +12,12 @@ import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 //anotaciones de lombok
 @Getter             //generar de forma automatica todos los getters
@@ -30,30 +35,18 @@ public class Topico {
     private LocalDateTime fechaCreacion;
     private String status;
 
+
+
     @ManyToOne // muchos topicos pertenecen al mismo autos
     @JoinColumn(name = "autor_id",nullable = false) // define la columna en la tabla topicos(columna autor_id) que guarda relacion con la tabla autores.
-    @JsonBackReference
     private Usuario autor; //nullable=false , no puede existir u topico sin autor
 
     @ManyToOne
     @JoinColumn(name = "curso_id",nullable = false)
     private Curso curso;
 
-    @OneToMany(mappedBy = "topico",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JsonManagedReference
-    private List<Respuesta> respuestas;
-
-    public Topico(DatosRegistroTopico datosRegistroTopico){
-        this.id = null;
-        this.titulo = datosRegistroTopico.titulo();
-        this.mensaje = datosRegistroTopico.mensaje();
-        this.fechaCreacion = datosRegistroTopico.fechaCreacion();
-        this.status = datosRegistroTopico.status();
-        this.autor = datosRegistroTopico.autor();
-        this.curso = datosRegistroTopico.curso();
-        this.respuestas = datosRegistroTopico.respuestas();
-
-    }
+    @OneToMany(mappedBy = "topico",cascade = CascadeType.ALL,fetch = FetchType.LAZY,orphanRemoval = true)
+    private List<Respuesta> respuestas = new ArrayList<>();
 
 }
 

@@ -5,13 +5,12 @@ import com.edward.ForoHub.domain.respuesta.Respuesta;
 import com.edward.ForoHub.domain.topico.Topico;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -22,6 +21,7 @@ import java.util.List;
 @EqualsAndHashCode(of = "id") // el sisitema identifique 2 objetos son iguales si tienen el mismo ID
 @Entity(name = "Usuario")
 @Table(name = "usuarios")
+@ToString(exclude={"perfiles","topicos"})
 public class Usuario implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,21 +33,25 @@ public class Usuario implements UserDetails {
 
     private String contrasena;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name="usuarios_perfiles",//nombre de la tabla intermedia
-    joinColumns = @JoinColumn(name="usuario_id"),//FK_ hacia usuario
-    inverseJoinColumns = @JoinColumn(name="perfil_id")// FK hacia perfil
-    )
-    private List<Perfil> perfiles;
+    // Relación con tópicos (un usuario puede ser autor de varios tópicos)
+    @OneToMany(mappedBy = "autor" , cascade = CascadeType.ALL,fetch = FetchType.LAZY,orphanRemoval = true)
+    private List<Topico> topicos =new ArrayList<>();
 
-    //realacion uno a muchos
-    //@OneToMany(mappedBy = "autor" , cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    //@JsonManagedReference
-    //private List<Topico> topicos;
+    // Relación con respuestas (un usuario puede ser autor de varias respuestas)
+    @OneToMany(mappedBy = "autor", cascade = CascadeType.ALL,fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<Respuesta> respuestas = new ArrayList<>();
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name="usuarios_perfiles",//nombre de la tabla intermedia
+            joinColumns = @JoinColumn(name="usuario_id"),//FK_ hacia usuario
+            inverseJoinColumns = @JoinColumn(name="perfil_id")// FK hacia perfil
+    )
+    private List<Perfil> perfiles=new ArrayList<>();
+
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        return List.of(new SimpleGrantedAuthority("ROLE_USER"));//roles que existen dentro de nuestra aplicacion(administrador , moderador)
     }
 
     @Override
@@ -83,4 +87,5 @@ public class Usuario implements UserDetails {
         //return UserDetails.super.isEnabled();
         return true;
     }
+
 }

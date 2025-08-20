@@ -30,7 +30,8 @@ public class SecurityFilter extends OncePerRequestFilter {
         if(tokenJWT != null){
             var subject = tokenService.getSubject(tokenJWT);
             System.out.println(subject);
-            var usuario = usuarioRepository.findByNombre(subject);
+
+            var usuario = usuarioRepository.findByCorreoElectronico(subject);
 
             var authentication = new UsernamePasswordAuthenticationToken(usuario,null,usuario.getAuthorities());
 

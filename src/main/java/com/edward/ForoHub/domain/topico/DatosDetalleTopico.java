@@ -13,8 +13,6 @@ public record DatosDetalleTopico(
         String mensaje,
         LocalDateTime fechaCreacion,
         String Status,
-        Usuario autor,
-        Curso curso,
         List<Respuesta> respuestas
 ) {
     public DatosDetalleTopico(Topico topico){
@@ -24,8 +22,6 @@ public record DatosDetalleTopico(
                 topico.getMensaje(),
                 topico.getFechaCreacion(),
                 topico.getStatus(),
-                topico.getAutor(),
-                topico.getCurso(),
                 topico.getRespuestas()
         );
     }

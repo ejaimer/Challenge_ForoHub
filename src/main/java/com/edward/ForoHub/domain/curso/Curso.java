@@ -1,10 +1,14 @@
 package com.edward.ForoHub.domain.curso;
 
+import com.edward.ForoHub.domain.topico.Topico;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 //anotaciones de lombok
 @Getter             //generar de forma automatica todos los getters
@@ -19,4 +23,10 @@ public class Curso {
     private Long id;
     private String nombre;
     private String categoria;
+
+    //un curso puede tener muchos topicos
+    @OneToMany(mappedBy = "curso" ,cascade = CascadeType.ALL, fetch = FetchType.LAZY,orphanRemoval = true)
+    private List<Topico> topicos = new ArrayList<>();
+
 }
+

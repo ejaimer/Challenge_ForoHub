@@ -32,7 +32,7 @@ public class AuthenticationController {
         // autentica con AuthenticationManager
         var autenticacion = authenticationManager.authenticate(authenticationToken); //token es el login mas contraseña en formato especifico , este token es de tipo USernamePaswword
 
-        // genera JWT usando el usuario autenticado
+        // genera tokenJWT usando el usuario autenticado
         var tokenJWT = tokenService.generarToken((Usuario) autenticacion.getPrincipal());
 
         return  ResponseEntity.ok(new DatosTokenJWT(tokenJWT));
